@@ -14,5 +14,13 @@ spring:
   
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: create
       naming.physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+
+# Firebase 서비스계정 JSON 경로를 환경변수로 주는 것을 권장:
+#   export GOOGLE_APPLICATION_CREDENTIALS=/secrets/firebase-sa.json
+app:
+  fcm:
+    project-id: cormo-fcm
+    credentials-path: classpath:secrets/firebase-sa.json
+
